@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.1] - 2026-12-29
+
+### Removed
+- **Public Phone Number**: Removed mobile number from the Contact section, `portfolioData.js`, `README.md`, and current `CHANGELOG.md` entries to reduce spam/scraping risk. Replaced the Phone card with a LinkedIn & GitHub card.
+
+---
+
 ## [3.0.0] - 2026-12-29
 
 ### Added
@@ -21,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated *New Zealand Labour Market & Income Intelligence Dashboard* with the 2D NZ regional choropleth map (6 metrics), 58-quarter HLFS, 26-year IRD PAYE (2.84M returns), 65 INZ Green List roles, PAYE/ACC calculator, weekly GitHub Actions ETL, and 24/24 tests.
   - Updated *Job Application Lifecycle Manager (JALM)* with the Dec 2026 pure-Python zero-runtime overhaul (`46.07 MB` exe, `7.4×` faster SQLite, `75 FPS` resize, headless `--json` CLI, 4-tab Strategic Report, `42` Pytest tests).
   - Updated *Supply Chain Inventory Optimisation* with live GitHub repository link, Olist 100k+ orders / 30k+ SKUs benchmarks, and Docker/Pytest stack.
-- **Career Timeline & Contact Polish**: Closed *Access Community Health* dates to `Jun 2026 – Oct 2026` ahead of the MSD internship and standardised NZ international phone formatting to `+64 22 154 6027` (`tel:+64221546027`).
+- **Career Timeline & Contact Polish**: Closed *Access Community Health* dates to `Jun 2026 – Oct 2026` ahead of the MSD internship and standardised NZ international phone formatting (later removed in v3.0.1).
 - **Lean Production Bundle**: Removed legacy multi-tab component files and unused assets from `master`, streamlining the codebase around `SinglePagePortfolio.js`, `ProjectModal.js`, `Navbar.js`, and `Footer.js`.
 
 ---
@@ -50,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Deep-Linking Hash Routing**: Connected navigation state to `window.location.hash` with `hashchange` listeners, enabling browser back/forward history navigation and direct URL bookmarking (`/#projects`, `/#skills`, `/#contact`, etc.).
 - **Automatic Smooth Scroll-to-Top**: Ensures the page automatically resets scroll position to top whenever active section changes.
 - **Unified Site Footer**: Added a modern footer across all sections with identity branding, quick section navigation links, social channels, work rights status, and a smooth **"Back to Top ↑"** button.
-- **1-Click Contact Copy Buttons**: Added quick-copy buttons for email (`Binkexu@gmail.com`) and phone (`+64 022 154 6027`) with a transient 2-second **"Copied! ✓"** feedback toast.
+- **1-Click Contact Copy Buttons**: Added quick-copy buttons for email (`Binkexu@gmail.com`) and phone (phone later removed in v3.0.1) with a transient 2-second **"Copied! ✓"** feedback toast.
 - **Default Dark Mode**: Configured the website to default to dark mode on initial load with zero white-flash by setting `<html data-theme="dark">` in `public/index.html`.
 
 ### Changed

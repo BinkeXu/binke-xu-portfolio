@@ -50,7 +50,7 @@ A personal portfolio built with **React 19** using a **Monograph single-page lay
 ### 5. Technical Capabilities & Contact (Chapters III–V)
 - **Peer-Reviewed Research**: 2 IEEE conference papers (MIGARS & SSCI) with direct DOI & IEEE Xplore links.
 - **3-Pillar Skills Matrix & Azure Credentials**: Data Engineering & Cloud (`Snowflake`, `Dimensional Modelling`, `dbt`, `BigQuery`, `SQL`, `Azure`, `Docker`, `CI/CD`), Machine Learning & AI (`Python`, `PyTorch`, `Ollama / Local RAG`, `ChromaDB`), Software Engineering (`React 19 & Vite`, `FastAPI`, `JavaScript / TS`), plus **Azure Fundamentals (AZ-900)** and **Azure AI Fundamentals (AI-900)**.
-- **1-Click Copy Channels**: Instant clipboard copy for email (`Binkexu@gmail.com`) and NZ international phone (`+64 22 154 6027`) with transient `"Copied! ✓"` feedback.
+- **Direct Contact**: Email (`Binkexu@gmail.com`) with 1-click clipboard copy (`"Copied! ✓"` feedback), plus LinkedIn and GitHub links.
 
 ---
 
@@ -121,6 +121,5 @@ npm run build
 - **Location**: Wellington, New Zealand
 - **Status**: Permanent Resident (Full NZ Work Rights)
 - **Email**: [Binkexu@gmail.com](mailto:Binkexu@gmail.com)
-- **Phone**: [+64 22 154 6027](tel:+64221546027)
 - **LinkedIn**: [linkedin.com/in/binke-xu-](https://www.linkedin.com/in/binke-xu-/)
 - **GitHub**: [github.com/BinkeXu](https://github.com/BinkeXu)

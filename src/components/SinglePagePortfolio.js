@@ -439,18 +439,25 @@ const SinglePagePortfolio = () => {
             </div>
 
             <div className="sp-contact-cell">
-              <span className="sp-kicker">PHONE</span>
-              <p className="sp-contact-value">{CONTACT_INFO.phoneDisplay}</p>
+              <span className="sp-kicker">LINKEDIN</span>
+              <p className="sp-contact-value">linkedin.com/in/binke-xu-</p>
               <div className="sp-contact-actions">
-                <a href={CONTACT_INFO.phoneHref} className="sp-link-plain">Call Direct ↗</a>
-                <button
-                  type="button"
-                  className={`sp-copy-btn ${copiedField === 'phone' ? 'copied' : ''}`}
-                  onClick={() => handleCopy(CONTACT_INFO.phoneDisplay, 'phone')}
-                  aria-label="Copy phone number"
+                <a
+                  href={CONTACT_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sp-link-plain"
                 >
-                  {copiedField === 'phone' ? 'Copied! ✓' : 'Copy'}
-                </button>
+                  Open Profile ↗
+                </a>
+                <a
+                  href={CONTACT_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sp-link-plain"
+                >
+                  GitHub ↗
+                </a>
               </div>
             </div>
 

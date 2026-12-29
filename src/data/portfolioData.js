@@ -494,8 +494,6 @@ export const CERTIFICATIONS = [
 
 export const CONTACT_INFO = {
   email: 'Binkexu@gmail.com',
-  phoneDisplay: '+64 22 154 6027',
-  phoneHref: 'tel:+64221546027',
   location: 'Wellington, New Zealand',
   workRights: 'Permanent Resident Visa (Full NZ Work Rights)',
   linkedin: 'https://www.linkedin.com/in/binke-xu-/',

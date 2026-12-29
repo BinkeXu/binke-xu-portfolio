@@ -59,7 +59,7 @@ describe('Binke Xu Portfolio Test Suite', () => {
     expect(localStorage.getItem('portfolio-theme')).toBe('light');
   });
 
-  test('displays MSD internship, verified project proof pills, publications, skills, and NZ phone format', () => {
+  test('displays MSD internship, verified project proof pills, publications, and skills without exposing phone number', () => {
     render(<App />);
 
     // Experience & credentials
@@ -79,8 +79,9 @@ describe('Binke Xu Portfolio Test Suite', () => {
     // Peer-reviewed IEEE publications
     expect(screen.getAllByRole('link', { name: /ieee xplore ↗/i })).toHaveLength(2);
 
-    // NZ international phone format
-    expect(screen.getByText('+64 22 154 6027')).toBeInTheDocument();
+    // Phone number is intentionally omitted from the public site
+    expect(screen.queryByText(/154 6027/)).not.toBeInTheDocument();
+    expect(screen.getByText('linkedin.com/in/binke-xu-')).toBeInTheDocument();
   });
 
   test('expands collapsible Earlier University Projects drawer and manages accessible ProjectModal focus', () => {
@@ -113,16 +114,13 @@ describe('Binke Xu Portfolio Test Suite', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  test('supports 1-click Copy Email/Phone, Navbar section state, and Footer Back-to-Top', () => {
+  test('supports 1-click Copy Email, Navbar section state, and Footer Back-to-Top', () => {
     render(<App />);
 
     const contactSection = document.getElementById('section-contact');
     fireEvent.click(within(contactSection).getByRole('button', { name: /copy email address/i }));
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Binkexu@gmail.com');
     expect(within(contactSection).getByText('Copied! ✓')).toBeInTheDocument();
-
-    fireEvent.click(within(contactSection).getByRole('button', { name: /copy phone number/i }));
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('+64 22 154 6027');
 
     // Navbar aria-current updates on section click
     const skillsNavBtn = screen.getByRole('button', { name: /navigate to skills section/i });
