@@ -1,162 +1,137 @@
 /**
  * App Component Test Suite
- * 
- * Unit tests verifying portfolio application mounting, navigation,
- * recruiter-focused value propositions, project interactions, and skills matrices.
+ *
+ * Verifies the Monograph editorial single-page portfolio, Aotearoa Teal
+ * Light/Dark theme toggle, career & project content, collapsible academic
+ * archive, accessible portal modal focus management, and 1-click copy actions.
  */
 
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
 describe('Binke Xu Portfolio Test Suite', () => {
   beforeEach(() => {
     window.location.hash = '';
+    localStorage.clear();
     jest.clearAllMocks();
+    Object.assign(navigator, {
+      clipboard: {
+        writeText: jest.fn().mockImplementation(() => Promise.resolve())
+      }
+    });
   });
 
-  test('renders home page directly with key recruiter signals and NZ work rights', () => {
+  test('renders Monograph layout with Aotearoa Teal Light default and excludes hidden sections/controls', () => {
     render(<App />);
 
-    // Check recruiter hook: permanent resident status & work rights
-    expect(screen.getAllByText(/permanent resident/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/full nz work rights/i).length).toBeGreaterThan(0);
+    // Default theme is Aotearoa Teal Light
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
 
-    // Check title and subtitles
-    expect(screen.getByRole('heading', { name: /software & data engineer/i, level: 2 })).toBeInTheDocument();
+    // No multi-layout or multi-palette dropdowns in production
+    expect(screen.queryByRole('button', { name: /select page layout/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /select colour theme/i })).not.toBeInTheDocument();
 
-    // Check timeline items
-    expect(screen.getByText('National Communications Officer')).toBeInTheDocument();
-    expect(screen.getByText('Research Assistant')).toBeInTheDocument();
-    expect(screen.getAllByText(/access community health/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/60 quotes/i).length).toBeGreaterThan(0);
+    // Removed personal background section must never appear
+    expect(screen.queryByText(/background & approach/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/new plymouth/i)).not.toBeInTheDocument();
 
-    // Check stats bar updates
-    expect(screen.getByText('MS Azure Certified')).toBeInTheDocument();
-    expect(screen.getByText('2 Publications')).toBeInTheDocument();
+    // Monograph masthead and all five chapters
+    expect(screen.getByRole('heading', { level: 1, name: /binke xu/i })).toBeInTheDocument();
+    expect(screen.getByText('CHAPTER I')).toBeInTheDocument();
+    expect(screen.getByText('CHAPTER II')).toBeInTheDocument();
+    expect(screen.getByText('CHAPTER III')).toBeInTheDocument();
+    expect(screen.getByText('CHAPTER IV')).toBeInTheDocument();
+    expect(screen.getByText('CHAPTER V')).toBeInTheDocument();
+  });
 
-    // Check dark mode is default
+  test('toggles cleanly between Light and Dark mode and persists preference', () => {
+    render(<App />);
+
+    const themeBtn = screen.getByRole('button', { name: /toggle dark and light theme/i });
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+    fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('portfolio-theme')).toBe('dark');
+
+    fireEvent.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('portfolio-theme')).toBe('light');
   });
 
-  test('navigates to Projects section and verifies Flagship showcase and interaction', () => {
+  test('displays MSD internship, verified project proof pills, publications, skills, and NZ phone format', () => {
     render(<App />);
 
-    // Click Projects in Navbar
-    const projectsNavBtn = screen.getByRole('button', { name: /navigate to projects section/i });
-    fireEvent.click(projectsNavBtn);
+    // Experience & credentials
+    expect(screen.getAllByText(/ministry of social development \(msd\)/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/access community health/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/permanent resident/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Snowflake').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Dimensional Modelling').length).toBeGreaterThan(0);
+    expect(screen.getByText(/azure fundamentals \(az-900\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/azure ai fundamentals \(ai-900\)/i)).toBeInTheDocument();
 
-    // Verify Engineering Projects header and no duplicate experience section
-    expect(screen.getByRole('heading', { name: /engineering projects/i, level: 2 })).toBeInTheDocument();
-    expect(screen.queryByText('Professional Experience')).not.toBeInTheDocument();
+    // Flagship & verified metric proof pills
+    expect(screen.getByText(/new zealand labour market & income intelligence dashboard/i)).toBeInTheDocument();
+    expect(screen.getByText('7.4× Faster SQLite')).toBeInTheDocument();
+    expect(screen.getByText('540k+ Records')).toBeInTheDocument();
 
-    // Verify Flagship Showcase
-    expect(screen.getByText('FLAGSHIP SHOWCASE')).toBeInTheDocument();
-    expect(screen.getAllByText(/new zealand labour market & income intelligence dashboard/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/the challenge/i)).toBeInTheDocument();
-    expect(screen.getByText(/the solution/i)).toBeInTheDocument();
-    expect(screen.getByText(/architecture & performance win/i)).toBeInTheDocument();
+    // Peer-reviewed IEEE publications
+    expect(screen.getAllByRole('link', { name: /ieee xplore ↗/i })).toHaveLength(2);
 
-    // Verify category filters
-    const researchFilterBtn = screen.getByRole('button', { name: /research projects/i });
-    fireEvent.click(researchFilterBtn);
+    // NZ international phone format
+    expect(screen.getByText('+64 22 154 6027')).toBeInTheDocument();
+  });
 
-    // Verify research project appears
-    expect(screen.getByText(/machine learning for tree image segmentation/i)).toBeInTheDocument();
+  test('expands collapsible Earlier University Projects drawer and manages accessible ProjectModal focus', () => {
+    render(<App />);
 
-    // Click project card to test centered modal popup
-    const researchCard = screen.getByText(/machine learning for tree image segmentation/i).closest('.project-card');
-    fireEvent.click(researchCard);
+    // Academic archive starts collapsed
+    expect(screen.queryByText('COVID-19 Analytics Dashboard')).not.toBeInTheDocument();
+    const archiveToggle = screen.getByRole('button', { name: /earlier university projects \(4\)/i });
+    expect(archiveToggle).toHaveAttribute('aria-expanded', 'false');
 
-    // Verify modal dialog opened
-    const modalDialog = screen.getByRole('dialog');
-    expect(modalDialog).toBeInTheDocument();
-    expect(screen.getByText(/key engineering features/i)).toBeInTheDocument();
-    expect(screen.getByText(/measurable highlights & business impact/i)).toBeInTheDocument();
+    fireEvent.click(archiveToggle);
+    expect(archiveToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('COVID-19 Analytics Dashboard')).toBeInTheDocument();
 
-    // Verify close button returns to clean grid layout
+    // Open Flagship case study modal -> close button receives focus -> closes on click
+    const exploreBtn = screen.getByRole('button', {
+      name: /explore case study for new zealand labour market/i
+    });
+    fireEvent.click(exploreBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
     const closeBtn = screen.getByRole('button', { name: /close project details modal/i });
+    expect(closeBtn).toHaveFocus();
     fireEvent.click(closeBtn);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    // Reopen and close via Escape key
+    fireEvent.click(exploreBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  test('navigates to Skills section and verifies 3-pillar matrix and certifications', () => {
+  test('supports 1-click Copy Email/Phone, Navbar section state, and Footer Back-to-Top', () => {
     render(<App />);
 
-    // Click Skills in Navbar
+    const contactSection = document.getElementById('section-contact');
+    fireEvent.click(within(contactSection).getByRole('button', { name: /copy email address/i }));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Binkexu@gmail.com');
+    expect(within(contactSection).getByText('Copied! ✓')).toBeInTheDocument();
+
+    fireEvent.click(within(contactSection).getByRole('button', { name: /copy phone number/i }));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('+64 22 154 6027');
+
+    // Navbar aria-current updates on section click
     const skillsNavBtn = screen.getByRole('button', { name: /navigate to skills section/i });
     fireEvent.click(skillsNavBtn);
+    expect(skillsNavBtn).toHaveAttribute('aria-current', 'page');
 
-    // Verify 3 Pillars
-    expect(screen.getByText('Data Engineering & Cloud')).toBeInTheDocument();
-    expect(screen.getByText('Machine Learning & AI')).toBeInTheDocument();
-    expect(screen.getByText('Software Engineering & Web')).toBeInTheDocument();
-
-    // Verify core technologies
-    expect(screen.getByText('Google BigQuery')).toBeInTheDocument();
-    expect(screen.getByText('dbt (Data Build Tool)')).toBeInTheDocument();
-    expect(screen.getByText('PyTorch')).toBeInTheDocument();
-
-    // Verify Microsoft Certifications
-    expect(screen.getByText(/azure fundamentals \(az-900\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/azure ai fundamentals \(ai-900\)/i)).toBeInTheDocument();
-  });
-
-  test('navigates to Publications section and verifies peer-reviewed papers', () => {
-    render(<App />);
-
-    // Click Publications in Navbar
-    const pubNavBtn = screen.getByRole('button', { name: /navigate to publications section/i });
-    fireEvent.click(pubNavBtn);
-
-    // Verify peer-reviewed publications
-    expect(screen.getByText(/peer-reviewed publications & research/i)).toBeInTheDocument();
-    expect(screen.getByText(/ensemble learning based on neural networks for tree image segmentation/i)).toBeInTheDocument();
-    expect(screen.getByText(/automatically designing u-nets using a genetic algorithm/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/view paper on ieee xplore ↗/i).length).toBe(2);
-  });
-
-  test('navigates to Contact section and verifies quick copy interaction and channels', () => {
-    // Mock navigator.clipboard
-    Object.assign(navigator, {
-      clipboard: {
-        writeText: jest.fn().mockImplementation(() => Promise.resolve()),
-      },
-    });
-
-    render(<App />);
-
-    // Click Contact in Navbar
-    const contactNavBtn = screen.getByRole('button', { name: /navigate to contact section/i });
-    fireEvent.click(contactNavBtn);
-
-    // Verify contact methods
-    expect(screen.getByRole('heading', { name: /get in touch/i })).toBeInTheDocument();
-    expect(screen.getByText('Binkexu@gmail.com')).toBeInTheDocument();
-    expect(screen.getByText('+64 022 154 6027')).toBeInTheDocument();
-
-    // Verify copy buttons
-    const copyEmailBtn = screen.getByRole('button', { name: /copy email address/i });
-    fireEvent.click(copyEmailBtn);
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Binkexu@gmail.com');
-    expect(screen.getByText('Copied! ✓')).toBeInTheDocument();
-  });
-
-  test('renders unified footer with navigation links and back-to-top button', () => {
-    render(<App />);
-
-    // Verify Footer presence
-    expect(screen.getByText(/built with react/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/wellington, nz/i).length).toBeGreaterThan(0);
-
-    // Verify Back to Top button
-    const backToTopBtn = screen.getByRole('button', { name: /scroll back to top of page/i });
-    expect(backToTopBtn).toBeInTheDocument();
-    fireEvent.click(backToTopBtn);
+    // Footer & Back to Top
+    expect(screen.getByText(/built with react 19/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /scroll back to top of page/i }));
     expect(window.scrollTo).toHaveBeenCalled();
-
-    // Verify Navbar brand button navigates home
-    const brandBtn = screen.getByRole('button', { name: /return to home section/i });
-    fireEvent.click(brandBtn);
-    expect(screen.getByRole('heading', { name: /software & data engineer/i, level: 2 })).toBeInTheDocument();
   });
 });

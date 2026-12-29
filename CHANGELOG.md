@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.0] - 2026-12-29
+
+### Added
+- **Monograph Editorial Redesign**: Rebuilt the portfolio as a single-page editorial monograph with `Newsreader` serif display typography, right-margin metric marginalia, five structured chapters (`Experience & Education`, `Flagship & Systems`, `Peer-Reviewed Research`, `Technical Capabilities`, `Get In Touch`), and a collapsible `Earlier University Projects (4)` drawer.
+- **Aotearoa Teal Design System (Light Default + Dark Toggle)**: Introduced a calm Wellington-inspired Light Mode default (`#F5F7F6` / `#0F766E`) paired with an accessible Dark Mode (`#0D1216` / `#2DD4BF`) persisted to `localStorage`.
+- **MSD Government Internship**: Added *Intern – Data Strategy & Operational Products (ARG Programme)* at the Ministry of Social Development (Nov 2026 – Feb 2027), alongside `Snowflake` and `Dimensional Modelling` in the Technical Capabilities matrix.
+- **Single Source of Truth (`src/data/portfolioData.js`)**: Centralised all career entries, projects, verified metric proof pills, IEEE publications, skills, Azure certifications, and contact data.
+- **WCAG Accessibility Hardening**: Added full `Tab` / `Shift+Tab` keyboard focus trapping, automatic close-button focus, and trigger focus restoration to `ProjectModal.js`, plus a keyboard skip-to-content link, `:focus-visible` rings, `aria-current="page"` navigation states, and `prefers-reduced-motion` support.
+
+### Changed
+- **GitHub-Synced Project Catalogue**:
+  - Updated *New Zealand Labour Market & Income Intelligence Dashboard* with the 2D NZ regional choropleth map (6 metrics), 58-quarter HLFS, 26-year IRD PAYE (2.84M returns), 65 INZ Green List roles, PAYE/ACC calculator, weekly GitHub Actions ETL, and 24/24 tests.
+  - Updated *Job Application Lifecycle Manager (JALM)* with the Dec 2026 pure-Python zero-runtime overhaul (`46.07 MB` exe, `7.4×` faster SQLite, `75 FPS` resize, headless `--json` CLI, 4-tab Strategic Report, `42` Pytest tests).
+  - Updated *Supply Chain Inventory Optimisation* with live GitHub repository link, Olist 100k+ orders / 30k+ SKUs benchmarks, and Docker/Pytest stack.
+- **Career Timeline & Contact Polish**: Closed *Access Community Health* dates to `Jun 2026 – Oct 2026` ahead of the MSD internship and standardised NZ international phone formatting to `+64 22 154 6027` (`tel:+64221546027`).
+- **Lean Production Bundle**: Removed legacy multi-tab component files and unused assets from `master`, streamlining the codebase around `SinglePagePortfolio.js`, `ProjectModal.js`, `Navbar.js`, and `Footer.js`.
+
+---
+
 ## [2.2.0] - 2026-10-31
 
 ### Changed

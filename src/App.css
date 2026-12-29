@@ -2,67 +2,99 @@
    GLOBAL STYLES - App.css
    ======================================== */
 
-/* Import Google Fonts - Outfit (Headings) and Inter (Body) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap');
+/* Import Google Fonts - Outfit (Display), Inter (Body), Newsreader (Editorial Serif), JetBrains Mono (Specs) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Outfit:wght@500;700;800&display=swap');
 
 :root {
-  /* Light Theme Tokens */
-  --bg: #f8fafc;
-  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  --text: #1e293b;
-  /* Slate 800 */
-  --muted: #64748b;
-  /* Slate 500 */
+  /* ========================================
+     ACTIVE THEME: Option A — "Aotearoa Civic & Data"
+     Light Mode (Editorial Paper)
+     ======================================== */
+  --bg: #F5F7F6;
+  --bg-gradient: linear-gradient(180deg, #F5F7F6 0%, #EEF2F0 100%);
+  --hero-bg: linear-gradient(180deg, #F5F7F6 0%, #EDF3F1 100%);
+  --surface: #FFFFFF;
+  --surface-subtle: #F0F4F2;
+  --surface-hover: #F8FAF9;
+  --nav-bg: rgba(245, 247, 246, 0.88);
+  --nav-pill-bg: rgba(255, 255, 255, 0.78);
+  --backdrop: rgba(13, 18, 22, 0.55);
 
-  /* Brand Colors */
-  --primary: #2563eb;
-  /* Blue 600 */
-  --primary-hover: #1d4ed8;
-  /* Blue 700 */
-  --secondary: #3b82f6;
-  /* Blue 500 */
-  --accent: #8b5cf6;
-  /* Violet 500 */
+  --text: #121A21;
+  --muted: #52606D;
+  --border: #DCE3E0;
+  --border-strong: #C5D1CC;
+  --glass-border: 1px solid #DCE3E0;
 
-  /* Surface & UI */
-  --surface: rgba(255, 255, 255, 0.8);
-  --surface-hover: rgba(255, 255, 255, 0.9);
-  --border: rgba(148, 163, 184, 0.2);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  /* Signature Accent — Deep Pounamu Teal */
+  --primary: #0F766E;
+  --primary-hover: #115E59;
+  --on-primary: #FFFFFF;
+  --primary-soft: rgba(15, 118, 110, 0.09);
+  --primary-border: rgba(15, 118, 110, 0.24);
+  --primary-glow: rgba(15, 118, 110, 0.14);
 
-  /* Shadows */
-  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  /* Supporting Semantic Tokens */
+  --secondary: #0284C7;
+  --accent: #0F766E;
+  --accent-warm: #B45309;
+  --accent-warm-soft: rgba(180, 83, 9, 0.10);
+  --status-ok: #0F766E;
+  --status-ok-hover: #115E59;
+  --on-status-ok: #FFFFFF;
+  --status-ok-soft: rgba(15, 118, 110, 0.10);
+  --status-ok-border: rgba(15, 118, 110, 0.28);
+
+  /* Elevation & Focus */
+  --card-shadow: 0 2px 8px rgba(18, 26, 33, 0.05), 0 1px 2px rgba(18, 26, 33, 0.04);
+  --card-shadow-hover: 0 10px 24px rgba(18, 26, 33, 0.09);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
 
   /* Typography */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Dark Theme Variant */
-[data-theme="dark"] {
-  --bg: #0f172a;
-  /* Slate 900 */
-  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  --text: #f1f5f9;
-  /* Slate 100 */
-  --muted: #94a3b8;
-  /* Slate 400 */
+/* Dark Theme Variant — Option A ("Aotearoa Civic & Data") */
+:root[data-theme="dark"] {
+  --bg: #0D1216;
+  --bg-gradient: linear-gradient(180deg, #0D1216 0%, #10171D 100%);
+  --hero-bg: linear-gradient(180deg, #0A0F13 0%, #0D1216 100%);
+  --surface: #151C22;
+  --surface-subtle: #1A232B;
+  --surface-hover: #1D2730;
+  --nav-bg: rgba(13, 18, 22, 0.86);
+  --nav-pill-bg: rgba(21, 28, 34, 0.88);
+  --backdrop: rgba(6, 10, 13, 0.78);
 
-  --primary: #60a5fa;
-  /* Blue 400 */
-  --primary-hover: #93c5fd;
-  /* Blue 300 */
-  --secondary: #3b82f6;
-  /* Blue 500 */
+  --text: #E4EAEF;
+  --muted: #92A0AD;
+  --border: #24303A;
+  --border-strong: #324250;
+  --glass-border: 1px solid #24303A;
 
-  --surface: rgba(30, 41, 59, 0.7);
-  /* Slate 800 with opacity */
-  --surface-hover: rgba(30, 41, 59, 0.9);
-  --border: rgba(148, 163, 184, 0.1);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --primary: #2DD4BF;
+  --primary-hover: #5EEAD4;
+  --on-primary: #071715;
+  --primary-soft: rgba(45, 212, 191, 0.10);
+  --primary-border: rgba(45, 212, 191, 0.28);
+  --primary-glow: rgba(45, 212, 191, 0.15);
 
-  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --secondary: #38BDF8;
+  --accent: #2DD4BF;
+  --accent-warm: #EAB308;
+  --accent-warm-soft: rgba(234, 179, 8, 0.12);
+  --status-ok: #2DD4BF;
+  --status-ok-hover: #5EEAD4;
+  --on-status-ok: #071715;
+  --status-ok-soft: rgba(45, 212, 191, 0.12);
+  --status-ok-border: rgba(45, 212, 191, 0.30);
+
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.40);
+  --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.38);
 }
 
 /* Base body and html styling */
@@ -80,7 +112,7 @@ body {
 
   /* Refined, modern scrollbar */
   scrollbar-width: thin;
-  scrollbar-color: rgba(37, 99, 235, 0.3) transparent;
+  scrollbar-color: var(--primary-border) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -93,12 +125,43 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.25);
+  background: var(--primary-border);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.5);
+  background: var(--primary);
+}
+
+/* Accessibility: Skip Link & Visible Keyboard Focus */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--card-shadow-hover);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
 }
 
 /* Code font styling */
@@ -193,8 +256,7 @@ h3 {
   /* Medium size for subsections */
   margin-bottom: 30px;
   /* Moderate spacing */
-  color: #34495e;
-  /* Slightly lighter than main headings */
+  color: var(--text);
 }
 
 /* Paragraph styling */
@@ -216,76 +278,93 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 32px;
-  border: none;
-  border-radius: 50px;
-  font-family: var(--font-heading);
+  padding: 11px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.96rem;
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
-  overflow: hidden;
-  min-width: 140px;
 }
 
 /* Primary Button */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #818cf8 100%);
-  color: white;
-  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5);
+  background: var(--primary-hover);
+  color: var(--on-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--primary-glow);
 }
 
 .btn-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0);
 }
 
-/* Secondary Button (Outline) */
+/* Secondary & Outline Buttons */
+.btn-outline,
 .btn-secondary {
   background: transparent;
   color: var(--text);
-  border: 2px solid var(--text);
+  border: 1px solid var(--border-strong);
 }
 
+.btn-outline:hover,
 .btn-secondary:hover {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  color: var(--primary);
   transform: translateY(-2px);
 }
 
 /* Download CV Button */
 .btn-download-cv {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: white;
-  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+  background: var(--status-ok);
+  color: var(--on-status-ok);
+  box-shadow: 0 4px 14px var(--status-ok-soft);
 }
 
 .btn-download-cv:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.5);
+  background: var(--status-ok-hover);
+  color: var(--on-status-ok);
+  transform: translateY(-2px);
 }
 
 /* Link Styling */
 /* Global link styling for consistent navigation experience */
 a {
-  color: #667eea;
-  /* Brand color for links */
+  color: var(--primary);
   text-decoration: none;
-  /* Remove default underline */
-  transition: color 0.3s ease;
-  /* Smooth color transition on hover */
+  transition: color 0.2s ease;
 }
 
 a:hover {
-  color: #5a6fd8;
-  /* Darker shade on hover for feedback */
+  color: var(--primary-hover);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* List Styling */

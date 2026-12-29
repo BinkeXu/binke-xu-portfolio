@@ -1,113 +1,89 @@
 # Binke Xu — Portfolio Website & Engineering Showcase
 
-A modern, high-performance personal portfolio website built with **React 19**, designed to ace the 30–45 second technical recruiter test. Highlights production data pipelines, cloud warehouses, local AI/RAG systems, and peer-reviewed IEEE research.
+A personal portfolio built with **React 19** using a **Monograph single-page layout** and an **Aotearoa Teal** light/dark theme. Covers public-sector data engineering, analytics platforms, local-first AI tools, and peer-reviewed IEEE research.
 
 [![React](https://img.shields.io/badge/React-19.1.1-61dafb?logo=react&logoColor=black)](https://react.dev/)
-[![Theme](https://img.shields.io/badge/Theme-Dark%20Mode%20Default-1e293b)](https://binkexu.github.io/binke-xu-portfolio/)
+[![Theme](https://img.shields.io/badge/Theme-Aotearoa%20Teal%20(Light%20%2F%20Dark)-0f766e)](https://binkexu.github.io/binke-xu-portfolio/)
 [![Status](https://img.shields.io/badge/Status-Permanent%20Resident%20(Full%20NZ%20Work%20Rights)-success)](https://www.linkedin.com/in/binke-xu-/)
 [![Tests](https://img.shields.io/badge/Tests-Passing%20(100%25)-brightgreen)](https://github.com/BinkeXu/binke-xu-portfolio)
-[![Changelog](https://img.shields.io/badge/Changelog-v2.1.0-blue)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/Changelog-v3.0.0-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 ---
 
-## 🌟 Key Highlights & Architecture
+## Key Highlights & Architecture
 
-### 1. 5-Second Recruiter Clarity & Default Dark Mode
-- **Zero-Flash Dark Mode**: Default dark theme out-of-the-box (`<html data-theme="dark">`) with smooth light/dark SVG toggle.
-- **Unrestricted Work Rights**: Prominently highlights **Wellington, NZ • Permanent Resident Visa (Full NZ Work Rights)**.
-- **Verified Executive Metrics**: Floating stats bar showcasing **MSc Distinction**, **MS Azure Certified** (AZ-900 & AI-900), **2 Publications** (IEEE MIGARS & SSCI), and **Permanent Resident** status.
+### 1. Monograph Editorial Layout & Aotearoa Teal Theme
+- **Zero-Flash Light Mode Default**: Opens in calm **Aotearoa Teal Light** (`#F5F7F6` surface, `#0F766E` teal accent) via `<html data-theme="light">`, with a persistent Light/Dark toggle (`#0D1216` / `#2DD4BF` in Dark Mode).
+- **Editorial Typography**: Pairs `Newsreader` serif display headings with `Inter` body text and `JetBrains Mono` metric proof pills and right-margin marginalia.
+- **Five Structured Chapters**: Single-page narrative flow (`Home`, `Experience & Education`, `Flagship & Systems`, `Peer-Reviewed Research`, `Technical Capabilities`, `Get In Touch`) with smooth anchor scrolling and deep-linking hash URLs (`#projects`, `#publications`, `#skills`, `#contact`).
 
-### 2. Flagship Hero Project Spotlight
-- **Featured App**: *New Zealand Labour Market & Income Intelligence Dashboard*
-  - **Live Demo**: [nz-labour-dashboard.vercel.app](https://nz-labour-dashboard.vercel.app/)
-  - **Repository**: [GitHub Repository](https://github.com/BinkeXu/New-Zealand-Labour-Market-Income-Intelligence-Dashboard.git)
-  - **3-Part Case Study**: The Challenge, The Solution, and Architecture & Performance Win (70% JavaScript bundle reduction via `React.lazy()` dynamic route splitting).
-
-### 3. Viewport-Centered Project Modal Dialog
-- **React Portal Overlay**: Replaced inline expansion with a focused, centered lightbox modal dialog mounted directly to `document.body` via `createPortal`.
-- **Zero Coordinate Distortion**: Bypasses parent scroll-reveal CSS transforms, ensuring the modal is 100% dead-centered in the viewport regardless of scroll depth.
-- **Complete Details**: Complete tech stack badges, key engineering features list, measurable highlights, and live demo / GitHub action links.
-- **Smooth Dismissal**: Dismissible via top-right `×` button, backdrop click-outside, or the keyboard `Esc` key, locking background body scroll while open.
-
-### 4. Consolidated Career & Education Journey
-A clean, centered, full-width chronological timeline (`max-width: 860px`) bridging operational industry rigor with academic excellence:
-- **June 2026 – Present**: **National Communications Officer** | *Access Community Health*
-  - Manages nationwide healthcare operational triage, handling **60 quotes and mission-critical requests daily** under strict SLAs and rapid crisis escalation.
+### 2. Career & Education Journey (Chapter I)
+- **Nov 2026 – Feb 2027**: **Intern – Data Strategy & Operational Products (ARG Programme)** | *Ministry of Social Development (MSD), Wellington*
+  - Selected for the Analytics and Research in Government (ARG) summer internship within MSD's Information, Data & Analytics division; queries and joins multi-schema dimensional models in Snowflake and translates SQL analysis into executive briefings.
+- **Jun 2026 – Oct 2026**: **National Communications Officer** | *Access Community Health, Wellington*
+  - Managed nationwide healthcare operational triage, processing **60 quotes and mission-critical requests daily** under strict SLAs.
 - **2023 – 2024**: **MSc in Artificial Intelligence (Grade A with Distinction)** | *Victoria University of Wellington*
-  - Authored 2 peer-reviewed IEEE publications; engineered genetic algorithm neural architecture search (GA-U-Net-B) reducing model parameters by 95%.
-- **Sep 2022 – Mar 2023**: **Research Assistant** | *Victoria University of Wellington & Landcare Research*
-  - Engineered computer vision pipelines in PyTorch, OpenCV, and NumPy for semantic segmentation on high-resolution canopy data.
+  - Authored 2 peer-reviewed IEEE publications; engineered genetic algorithm neural architecture search (`GA-U-Net-B`) cutting parameters by 95%.
+- **Sep 2022 – Mar 2023**: **Research Assistant** | *Victoria University of Wellington & Manaaki Whenua – Landcare Research*
+  - Built PyTorch, OpenCV, and NumPy computer vision pipelines for canopy semantic segmentation.
 - **2018 – 2023**: **BE (Hons) in Software Engineering (Second Class Hons Div 1)** | *Victoria University of Wellington*
-  - Core focus: Distributed Systems, Mobile & Web Development, Cloud Computing, UI/UX.
 
-### 5. High-Impact 3-Pillar Technical Matrix & Certifications
-- **Data Engineering & Cloud**: Google BigQuery, dbt, SQL, PostgreSQL, Microsoft Azure, Docker, Kubernetes, CI/CD, GitLab CI.
-- **Machine Learning & AI**: Python, PyTorch, TensorFlow, OpenCV, Local RAG (Ollama / Llama 3.2), ChromaDB, LangChain, RAGAS, Pandas, NumPy, Genetic Algorithms.
-- **Software Engineering & Web**: React 18/19, Vite, FastAPI, Node.js, JavaScript/TypeScript, Java, RESTful APIs, Git, Agile/Scrum.
-- **Microsoft Verified Credentials**:
-  - Microsoft Certified: Azure Fundamentals (AZ-900)
-  - Microsoft Certified: Azure AI Fundamentals (AI-900)
+### 3. Flagship & Engineering Systems (Chapter II)
+- **Flagship Split Showcase**: *New Zealand Labour Market & Income Intelligence Dashboard*
+  - **Live Demo**: [nz-labour-dashboard.vercel.app](https://nz-labour-dashboard.vercel.app/)
+  - **Repository**: [GitHub Repository](https://github.com/BinkeXu/New-Zealand-Labour-Market-Income-Intelligence-Dashboard)
+  - Features an interactive 2D NZ regional choropleth map across 6 metrics, 58 quarters of Stats NZ HLFS, 26-year IRD PAYE tax records (2.84M returns), 65 authoritative INZ Green List occupations, PAYE/ACC take-home pay calculator, weekly GitHub Actions ETL, 70% bundle reduction, and 24/24 automated tests.
+- **Core Engineering Systems**:
+  - **Job Application Lifecycle Manager (JALM)**: Pure-Python desktop & headless `--json` CLI suite (`46.07 MB` zero-runtime executable, `7.4×` faster SQLite reads, `75 FPS` window resizing, 4-tab Strategic Report, `42` Pytest tests).
+  - **Supply Chain Inventory Optimisation**: Multi-echelon analytics across 100k+ Olist orders and 30k+ SKUs (~20% capital saved at 95%+ service level, Plotly, Pytest, Docker).
+  - **Local AI Knowledge Base (RAG)**: Privacy-first Ollama + Llama 3.2 + ChromaDB + LangChain retrieval pipeline evaluated with RAGAS.
+  - **Enterprise Data Warehouse & BI Pipeline**: End-to-end Google BigQuery & dbt dimensional warehouse across 540k+ records.
+  - **Machine Learning for Tree Image Segmentation**: `GA-U-Net-B` research codebase (95% parameter reduction, 2 IEEE publications).
+- **Collapsible Academic Archive**: Keeps earlier university coursework (`2020 – 2021`, 4 projects) cleanly tucked behind an accessible expandable drawer.
 
-### 6. Recruiter Convenience & Direct Channels
-- **1-Click Copy**: Instant clipboard copy buttons for email (`Binkexu@gmail.com`) and phone (`+64 022 154 6027`) with transient **"Copied! ✓"** feedback.
-- **Crisp Vector SVGs**: Scalable, accessible vector SVGs replacing platform-dependent emojis across all components.
-- **Clickable Navbar Brand**: Return instantly to the hero section with a single click on "Binke Xu".
+### 4. Accessibility & Case-Study Modal
+- **Portal-Mounted Dialog**: Mounted directly to `document.body` via `createPortal` to eliminate coordinate distortion at any scroll depth.
+- **Full Keyboard Accessibility**: Traps `Tab` / `Shift+Tab` focus inside the modal, moves focus automatically to the Close button on open, restores focus to the triggering element on close, and supports `Escape` and backdrop dismissal.
+- **Accessibility Baseline**: Includes a keyboard skip-to-content link, `:focus-visible` rings, `aria-current="page"` navigation states, and `prefers-reduced-motion` support.
 
-### 7. Modern Site Footer & Deep-Linking Hash Routing
-- **Deep-Linking**: Direct URL navigation with browser back/forward history support (`#home`, `#skills`, `#projects`, `#publications`, `#contact`).
-- **Smooth Scroll Reset**: Automatically executes smooth scroll-to-top on section switch.
-- **Unified Footer**: Permanent anchor featuring quick navigation, verified work rights pill, social links, and a dedicated **"Back to Top ↑"** button.
-
----
-
-## 🛠️ Performance & Code Quality Rigor
-
-- **Asset Optimization**: High-resolution profile image compressed using Lanczos resampling from 6.22 MB to **644 KB** (89.6% payload reduction).
-- **Decoupled Data Architecture**: All static datasets extracted to module scope, preventing object re-allocation and memory churn on every render.
-- **React Portal Modals**: Encapsulated lightbox dialogs rendering into `document.body` for clean stacking contexts and true viewport coordinates.
-- **Mobile-First UX**: Responsive horizontal scrollable pill navigation on mobile devices with native vector theme toggle (light/dark mode).
-- **Automated Verification**: Comprehensive unit test suite with 100% pass rate.
+### 5. Technical Capabilities & Contact (Chapters III–V)
+- **Peer-Reviewed Research**: 2 IEEE conference papers (MIGARS & SSCI) with direct DOI & IEEE Xplore links.
+- **3-Pillar Skills Matrix & Azure Credentials**: Data Engineering & Cloud (`Snowflake`, `Dimensional Modelling`, `dbt`, `BigQuery`, `SQL`, `Azure`, `Docker`, `CI/CD`), Machine Learning & AI (`Python`, `PyTorch`, `Ollama / Local RAG`, `ChromaDB`), Software Engineering (`React 19 & Vite`, `FastAPI`, `JavaScript / TS`), plus **Azure Fundamentals (AZ-900)** and **Azure AI Fundamentals (AI-900)**.
+- **1-Click Copy Channels**: Instant clipboard copy for email (`Binkexu@gmail.com`) and NZ international phone (`+64 22 154 6027`) with transient `"Copied! ✓"` feedback.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
-```
+```text
 my-website/
-├── public/                 # Static assets, favicon, manifest
-│   └── index.html          # HTML template with default dark mode data-theme
-├── src/                    # Source code
-│   ├── components/         # Modular React UI components
-│   │   ├── Home.js         # Hero, Stats Bar & Full-Width Timeline
-│   │   ├── Home.css        # Home layout and centered timeline styles
-│   │   ├── Projects.js     # Flagship Showcase & React Portal Modal Dialog
-│   │   ├── Projects.css    # Responsive project catalog & lightbox styling
-│   │   ├── Skills.js       # 3-Pillar Bento Matrix & Azure Certifications
-│   │   ├── Skills.css      # Bento grid and badge styling
-│   │   ├── Publications.js # Peer-reviewed IEEE research papers
-│   │   ├── Publications.css# Publications layout and author highlights
-│   │   ├── Contact.js      # Contact channels, vector SVGs & 1-click copy
-│   │   ├── Contact.css     # Contact cards and interactive actions
-│   │   ├── Footer.js       # Unified footer with quick links & back-to-top
-│   │   ├── Footer.css      # Footer layout and status pill styling
-│   │   ├── Navbar.js       # Navigation bar & SVG theme toggle
-│   │   └── Navbar.css      # Responsive nav styling & brand button reset
-│   ├── img/                # Compressed visual assets (My-photo.png)
-│   ├── logos/              # Technology brand SVG/PNG icons
-│   ├── App.js              # Application hash routing & scroll engine
-│   ├── App.css             # Global tokens, themes & custom scrollbar
-│   ├── App.test.js         # Comprehensive automated integration test suite
-│   ├── setupTests.js       # Jest DOM matchers & window.scrollTo mock
-│   └── index.js            # React root mount
-├── CHANGELOG.md            # Detailed version history and release notes
-├── README.md               # Architecture documentation & quick start
-└── package.json            # Dependencies and deployment scripts
+├── public/
+│   └── index.html                      # HTML shell with data-theme="light" & SEO metadata
+├── src/
+│   ├── components/
+│   │   ├── Navbar.js / Navbar.css      # Sticky navigation bar & Light/Dark SVG toggle
+│   │   ├── SinglePagePortfolio.js/.css # Monograph editorial chapters, showcase & marginalia
+│   │   ├── ProjectModal.js             # Portal-mounted, focus-trapped case-study modal
+│   │   ├── Projects.css                # Modal dialog and action button styles
+│   │   └── Footer.js / Footer.css      # Unified footer, quick links & Back-to-Top
+│   ├── data/
+│   │   └── portfolioData.js            # Single source of truth for career, projects, research & skills
+│   ├── img/
+│   │   └── My-photo.png                # Lanczos-compressed portrait (644 KB)
+│   ├── logos/                          # Social & brand icons
+│   ├── App.js / App.css                # Section scroll engine & Aotearoa Teal design tokens
+│   ├── App.test.js                     # Automated Jest & React Testing Library suite
+│   ├── setupTests.js                   # Jest DOM matchers & window.scrollTo mock
+│   └── index.js / index.css            # React 19 root mount
+├── CHANGELOG.md                        # Version history and release notes
+├── README.md                           # Architecture documentation & local setup
+└── package.json                        # Scripts & dependencies
 ```
 
 ---
 
-## 💻 Local Development & Testing
+## Local Development & Testing
 
 ### Prerequisites
 - Node.js (v18+ recommended)
@@ -124,33 +100,27 @@ npm install
 ```bash
 npm start
 ```
-Runs the app in development mode at [http://localhost:3000](http://localhost:3000).
+Runs the application at [http://localhost:3000/binke-xu-portfolio](http://localhost:3000/binke-xu-portfolio).
 
 ### 3. Run Automated Tests
 ```bash
 npm test -- --watchAll=false
 ```
-Executes the comprehensive Jest & React Testing Library test suite with 100% pass rate.
 
-### 4. Create Production Build
+### 4. Build for Production
 ```bash
 npm run build
 ```
-Generates an optimized, minified production release inside the `build/` directory (gzipped JavaScript: ~91 kB, CSS: ~8.5 kB).
 
 ---
 
-## 📬 Contact & Links
+## Contact & Links
 
 - **Name**: Binke Xu
-- **Role**: Software & Data Engineer
+- **Role**: Software & Data Engineer · Intern – Data Strategy & Operational Products (MSD)
 - **Location**: Wellington, New Zealand
 - **Status**: Permanent Resident (Full NZ Work Rights)
 - **Email**: [Binkexu@gmail.com](mailto:Binkexu@gmail.com)
-- **Phone**: [+64 022 154 6027](tel:+640221546027)
+- **Phone**: [+64 22 154 6027](tel:+64221546027)
 - **LinkedIn**: [linkedin.com/in/binke-xu-](https://www.linkedin.com/in/binke-xu-/)
 - **GitHub**: [github.com/BinkeXu](https://github.com/BinkeXu)
-
----
-
-*Crafted with precision, high performance, and operational rigor.*

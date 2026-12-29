@@ -36,7 +36,7 @@ const Footer = ({ currentSection, setCurrentSection }) => {
           <div className="footer-brand-col">
             <h3 className="footer-brand-title">Binke Xu</h3>
             <p className="footer-brand-desc">
-              Software & Data Engineer specializing in Production Data Pipelines, Machine Learning Systems, and Interactive Analytics.
+              Software &amp; Data Engineer specialising in enterprise dimensional modelling, automated ETL pipelines, and interactive analytics systems.
             </p>
             <div className="footer-status-pill">
               <span className="footer-status-dot"></span>
@@ -104,7 +104,7 @@ const Footer = ({ currentSection, setCurrentSection }) => {
         {/* Bottom Sub-bar */}
         <div className="footer-bottom-bar">
           <p className="footer-copyright">
-            © {new Date().getFullYear()} Binke Xu. Built with React 19 & High Operational Rigor.
+            © {new Date().getFullYear()} Binke Xu. Built with React 19 &amp; Operational Rigour.
           </p>
           <button
             className="footer-back-to-top"
