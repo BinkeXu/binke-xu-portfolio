@@ -1,18 +1,18 @@
 {
   "files": {
     "main.css": "/binke-xu-portfolio/static/css/main.131947ae.css",
-    "main.js": "/binke-xu-portfolio/static/js/main.3e58d5fe.js",
+    "main.js": "/binke-xu-portfolio/static/js/main.5938db34.js",
     "static/js/453.2291aba8.chunk.js": "/binke-xu-portfolio/static/js/453.2291aba8.chunk.js",
     "static/media/My-photo.png": "/binke-xu-portfolio/static/media/My-photo.df97f1f35dd370a375db.png",
     "static/media/git.png": "/binke-xu-portfolio/static/media/git.c6def746ae98db4cf73f.png",
     "static/media/linkedin.png": "/binke-xu-portfolio/static/media/linkedin.63b96b9ea7fdfd7a5ee0.png",
     "index.html": "/binke-xu-portfolio/index.html",
     "main.131947ae.css.map": "/binke-xu-portfolio/static/css/main.131947ae.css.map",
-    "main.3e58d5fe.js.map": "/binke-xu-portfolio/static/js/main.3e58d5fe.js.map",
+    "main.5938db34.js.map": "/binke-xu-portfolio/static/js/main.5938db34.js.map",
     "453.2291aba8.chunk.js.map": "/binke-xu-portfolio/static/js/453.2291aba8.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.131947ae.css",
-    "static/js/main.3e58d5fe.js"
+    "static/js/main.5938db34.js"
   ]
 }
